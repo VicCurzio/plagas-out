@@ -9,8 +9,9 @@ interface ImagePlaceholderProps {
 }
 
 /**
- * Renders a real photo when `src` is supplied; otherwise a labeled
- * placeholder so the client can see exactly which slot to fill in later.
+ * Renders a real photo when `src` is supplied. Otherwise, a labeled placeholder
+ * in development (so it is clear which slot to fill in) and a plain background
+ * in production, where visitors must not see "Foto: ..." labels.
  */
 export default function ImagePlaceholder({ label, src, alt, className = '', style }: ImagePlaceholderProps) {
   if (src) {
@@ -22,6 +23,9 @@ export default function ImagePlaceholder({ label, src, alt, className = '', styl
         style={{ width: '100%', height: '100%', objectFit: 'cover', ...style }}
       />
     );
+  }
+  if (!import.meta.env.DEV) {
+    return <div className={`img-placeholder img-placeholder-empty ${className}`} style={style} aria-hidden="true" />;
   }
   return (
     <div className={`img-placeholder ${className}`} style={style}>

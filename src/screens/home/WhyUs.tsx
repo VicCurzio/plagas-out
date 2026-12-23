@@ -56,7 +56,7 @@ export default function WhyUs() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} as="div" variant="card-bounce" delay={i * 0.1} className="feature-card">
               <div className="feature-icon">{f.icon}</div>
-              <div className="feature-title">{f.title}</div>
+              <h3 className="feature-title">{f.title}</h3>
               <div className="feature-text">{f.text}</div>
             </Reveal>
           ))}

@@ -26,6 +26,7 @@ export const SERVICE_OPTIONS = [
 
 export interface ContactRequest {
     nombre: string;
+    telefono: string;
     zona: string;
     tipo: string;
     mensaje: string;
@@ -34,12 +35,15 @@ export interface ContactRequest {
 /** Como se envio finalmente la consulta. La pantalla muestra un texto distinto para cada caso. */
 export type ContactChannel = 'emailjs' | 'mailto';
 
+/** La consulta como texto plano: la usan el correo y el WhatsApp de respaldo. */
+export function textoConsulta(req: ContactRequest): string {
+    return `Nombre: ${req.nombre}\nTeléfono: ${req.telefono}\nZona/Barrio: ${req.zona}\nTipo de plaga/servicio: ${req.tipo}\nMensaje: ${req.mensaje}`;
+}
+
 /** Funcion pura: el link de correo con la consulta precargada. */
 export function mailtoUrl(req: ContactRequest): string {
     const asunto = encodeURIComponent(`Solicitud de presupuesto - ${req.nombre || 'Sin nombre'}`);
-    const cuerpo = encodeURIComponent(
-        `Nombre: ${req.nombre}\nZona/Barrio: ${req.zona}\nTipo de plaga/servicio: ${req.tipo}\nMensaje: ${req.mensaje}`
-    );
+    const cuerpo = encodeURIComponent(textoConsulta(req));
     return `mailto:${contactInfo.email}?subject=${asunto}&body=${cuerpo}`;
 }
 
@@ -55,6 +59,7 @@ async function enviarPorEmailjs(req: ContactRequest): Promise<void> {
 
     await emailjs.send(env.emailjs.serviceId, env.emailjs.templateId, {
         nombre: req.nombre || 'Sin nombre',
+        telefono: req.telefono,
         zona: req.zona,
         tipo: req.tipo,
         mensaje: req.mensaje,

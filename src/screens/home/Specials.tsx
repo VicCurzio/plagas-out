@@ -40,7 +40,7 @@ export default function Specials() {
         </Reveal>
 
         <Reveal as="div" variant="slide-right" className="extras-card">
-          <div className="extras-title">Tratamientos Extra</div>
+          <h3 className="extras-title">Tratamientos Extra</h3>
           <div className="extras-grid">
             {EXTRAS.map((e) => (
               <div key={e.title}>

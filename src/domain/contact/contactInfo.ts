@@ -17,6 +17,8 @@ export const contactInfo = {
     email: env.contactEmail,
 } as const;
 
-export function whatsappUrl(mensaje: string): string {
+const MENSAJE_WHATSAPP = 'Hola, quiero consultar por un servicio de fumigación';
+
+export function whatsappUrl(mensaje: string = MENSAJE_WHATSAPP): string {
     return `https://wa.me/${contactInfo.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
 }
