@@ -98,9 +98,16 @@ export default function ContactSection() {
           <form onSubmit={handleSubmit} className="contact-form">
             <div className="contact-form-row">
               <div className="contact-field contact-field-grow">
-                <label className="contact-label">NOMBRE COMPLETO</label>
+                <label htmlFor="contacto-nombre" className="contact-label">
+                NOMBRE COMPLETO
+              </label>
                 <input
+                  id="contacto-nombre"
                   type="text"
+                  autoComplete="name"
+                  required
+                  pattern=".*\S.*"
+                  title="Ingresá tu nombre"
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
                   placeholder="Ej: Juan Pérez"
@@ -108,9 +115,15 @@ export default function ContactSection() {
                 />
               </div>
               <div className="contact-field contact-field-small">
-                <label className="contact-label">ZONA / BARRIO</label>
+                <label htmlFor="contacto-zona" className="contact-label">
+                ZONA / BARRIO
+              </label>
                 <input
+                  id="contacto-zona"
                   type="text"
+                  required
+                  pattern=".*\S.*"
+                  title="Ingresá tu zona o barrio"
                   value={zona}
                   onChange={(e) => setZona(e.target.value)}
                   placeholder="Ej: City Bell"
@@ -136,16 +149,21 @@ export default function ContactSection() {
               />
             </div>
             <div className="contact-field">
-              <label className="contact-label">TIPO DE PLAGA / SERVICIO</label>
-              <select value={tipo} onChange={(e) => setTipo(e.target.value)} className="contact-input">
+              <label htmlFor="contacto-tipo" className="contact-label">
+                TIPO DE PLAGA / SERVICIO
+              </label>
+              <select id="contacto-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className="contact-input">
                 {SERVICE_OPTIONS.map((opt) => (
                   <option key={opt}>{opt}</option>
                 ))}
               </select>
             </div>
             <div className="contact-field">
-              <label className="contact-label">MENSAJE O DETALLES</label>
+              <label htmlFor="contacto-mensaje" className="contact-label">
+                MENSAJE O DETALLES
+              </label>
               <textarea
+                id="contacto-mensaje"
                 value={mensaje}
                 onChange={(e) => setMensaje(e.target.value)}
                 placeholder="Contanos brevemente tu necesidad..."
@@ -156,25 +174,28 @@ export default function ContactSection() {
             <button type="submit" className="btn btn-primary contact-submit" disabled={loading}>
               {loading ? 'Enviando...' : 'Enviar Solicitud'}
             </button>
-            {sentVia === 'emailjs' && (
-              <div className="contact-sent">
-                Solicitud enviada correctamente. Nos contactaremos en menos de 24 horas.
-              </div>
-            )}
-            {sentVia === 'mailto' && (
-              <div className="contact-sent">
-                Tu solicitud todavía no salió: intentamos abrir tu correo para que la envíes desde ahí. Si no se abrió,{' '}
-                <a
-                  href={whatsappUrl(textoConsulta({ nombre, telefono, zona, tipo, mensaje }))}
-                  target="_blank"
-                  rel="noopener"
-                  className="contact-sent-link"
-                >
-                  mandala por WhatsApp
-                </a>
-                .
-              </div>
-            )}
+            {/* Siempre montado: un lector de pantalla solo anuncia cambios en una region que ya existia. */}
+            <div role="status">
+              {sentVia === 'emailjs' && (
+                <div className="contact-sent">
+                  Solicitud enviada correctamente. Nos contactaremos en menos de 24 horas.
+                </div>
+              )}
+              {sentVia === 'mailto' && (
+                <div className="contact-sent">
+                  Tu solicitud todavía no salió: intentamos abrir tu correo para que la envíes desde ahí. Si no se abrió,{' '}
+                  <a
+                    href={whatsappUrl(textoConsulta({ nombre, telefono, zona, tipo, mensaje }))}
+                    target="_blank"
+                    rel="noopener"
+                    className="contact-sent-link"
+                  >
+                    mandala por WhatsApp
+                  </a>
+                  .
+                </div>
+              )}
+            </div>
           </form>
         </div>
       </div>

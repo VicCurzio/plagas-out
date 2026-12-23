@@ -12,15 +12,18 @@ import Footer from './Footer';
 export default function Home() {
   return (
     <div className="page">
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
       <WhatsAppButton />
       <Header />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <WhyUs />
         <Services />
         <Specials />
         <HowWeWork />
-        {/* Gallery y Testimonials quedan afuera hasta tener fotos y reseñas reales. */}
+        {/* Gallery queda afuera hasta tener fotos reales. */}
         <About />
         <ContactSection />
       </main>

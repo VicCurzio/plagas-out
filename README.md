@@ -111,8 +111,7 @@ npm run release -- patch --tag   # sube package.json, fecha el CHANGELOG y crea 
 
 - Fotos del hero y de "Quiénes somos": los bloques con `ImagePlaceholder` sin
   `src`. En desarrollo muestran una etiqueta; publicados, un fondo liso.
-- Galería y testimonios están fuera de `Home.tsx` hasta tener fotos y reseñas
-  reales. Al volver a sumarlos, reponer el link en `Header.tsx` y `Footer.tsx`.
+- La galería está fuera de `Home.tsx` hasta tener fotos reales.
 - La casilla por defecto (`info@plagasout.com.ar`) usa un dominio que no resuelve:
   hay que cargar una real en `VITE_CONTACT_EMAIL`.
 - La plantilla de EmailJS tiene que incluir `{{telefono}}`, además de `{{nombre}}`,
