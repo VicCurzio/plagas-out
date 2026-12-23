@@ -182,7 +182,7 @@ export default function ContactSection() {
                 </div>
               )}
               {sentVia === 'mailto' && (
-                <div className="contact-sent">
+                <div className="contact-sent contact-pending">
                   Tu solicitud todavía no salió: intentamos abrir tu correo para que la envíes desde ahí. Si no se abrió,{' '}
                   <a
                     href={whatsappUrl(textoConsulta({ nombre, telefono, zona, tipo, mensaje }))}

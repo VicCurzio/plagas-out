@@ -1092,6 +1092,10 @@ a.contact-method-value:hover {
   font-weight: 600;
   text-align: center;
 }
+/* La consulta todavia no salio: no puede verse igual que un envio exitoso. */
+.contact-pending {
+  color: var(--orange-text);
+}
 .contact-sent-link {
   text-decoration: underline;
 }
@@ -1260,5 +1264,17 @@ a.contact-method-value:hover {
   section {
     padding-left: 20px !important;
     padding-right: 20px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-local-badge {
+    right: -8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .site-header .brand-mark {
+    display: none;
   }
 }
