@@ -74,7 +74,7 @@ export default function Services() {
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} as="div" variant="card-bounce" delay={i * 0.1} className="service-card">
               <div className="service-icon">{s.icon}</div>
-              <div className="service-title">{s.title}</div>
+              <h3 className="service-title">{s.title}</h3>
               <div className="service-text">{s.text}</div>
               <div className="service-methods">{s.methods}</div>
             </Reveal>

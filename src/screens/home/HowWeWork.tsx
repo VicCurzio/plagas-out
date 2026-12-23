@@ -1,3 +1,4 @@
+import { whatsappUrl } from '../../domain/contact/contactInfo';
 import Reveal from '../../shared/ui/Reveal';
 
 const STEPS = [
@@ -32,7 +33,7 @@ export default function HowWeWork() {
           {STEPS.map((s, i) => (
             <Reveal key={s.n} as="div" variant="fade-up" delay={i * 0.1} className="step">
               <div className="step-number">{s.n}</div>
-              <div className="step-title">{s.title}</div>
+              <h3 className="step-title">{s.title}</h3>
               <div className="step-text">{s.text}</div>
             </Reveal>
           ))}
@@ -44,7 +45,7 @@ export default function HowWeWork() {
             No esperes a que el problema crezca. Solicitá hoy mismo tu diagnóstico técnico sin cargo por WhatsApp.
             Respuesta en menos de 24 horas.
           </div>
-          <a href="#contacto" className="btn btn-primary cta-banner-btn">
+          <a href={whatsappUrl()} target="_blank" rel="noopener" className="btn btn-primary cta-banner-btn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.7" />
               <path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />

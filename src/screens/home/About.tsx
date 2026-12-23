@@ -72,7 +72,7 @@ export default function About() {
               <Reveal key={v.title} as="div" variant="fade-up" delay={i * 0.1} className="value-row">
                 <div className="value-icon">{v.icon}</div>
                 <div>
-                  <div className="value-title">{v.title}</div>
+                  <h3 className="value-title">{v.title}</h3>
                   <div className="value-text">{v.text}</div>
                 </div>
               </Reveal>

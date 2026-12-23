@@ -5,8 +5,6 @@ import WhyUs from './WhyUs';
 import Services from './Services';
 import Specials from './Specials';
 import HowWeWork from './HowWeWork';
-import Gallery from './Gallery';
-import Testimonials from './Testimonials';
 import About from './About';
 import ContactSection from './ContactSection';
 import Footer from './Footer';
@@ -22,8 +20,7 @@ export default function Home() {
         <Services />
         <Specials />
         <HowWeWork />
-        <Gallery />
-        <Testimonials />
+        {/* Gallery y Testimonials quedan afuera hasta tener fotos y reseñas reales. */}
         <About />
         <ContactSection />
       </main>

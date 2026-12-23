@@ -20,9 +20,6 @@ export default function Header() {
         <a href="#nosotros" className="nav-link">
           Nosotros
         </a>
-        <a href="#testimonios" className="nav-link">
-          Testimonios
-        </a>
       </nav>
       <a href="#contacto" className="btn btn-primary header-cta">
         Presupuesto

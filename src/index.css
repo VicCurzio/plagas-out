@@ -56,6 +56,10 @@ img {
   display: block;
 }
 
+h3 {
+  margin: 0;
+}
+
 /* ---------- scroll-reveal ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -162,6 +166,9 @@ img {
   color: var(--muted);
 }
 
+.img-placeholder-empty {
+  border: 0;
+}
 .img-placeholder-label {
   font-size: 12.5px;
   font-weight: 600;
@@ -1019,6 +1026,9 @@ main {
   font-weight: 700;
   letter-spacing: 0.5px;
 }
+a.contact-method-value:hover {
+  color: var(--orange);
+}
 .contact-method-value {
   color: white;
   font-weight: 800;
@@ -1060,7 +1070,8 @@ main {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 15px;
+  /* Por debajo de 16px Safari en iPhone hace zoom al enfocar el campo. */
+  font-size: 16px;
   background: var(--cream);
 }
 .contact-input:focus {
@@ -1082,6 +1093,9 @@ main {
   font-size: 13.5px;
   font-weight: 600;
   text-align: center;
+}
+.contact-sent-link {
+  text-decoration: underline;
 }
 
 /* ---------- footer ---------- */

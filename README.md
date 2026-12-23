@@ -3,7 +3,7 @@
 [![Deploy](https://github.com/VicCurzio/plagas-out/actions/workflows/deploy.yml/badge.svg)](https://github.com/VicCurzio/plagas-out/actions/workflows/deploy.yml)
 
 Sitio de presentación y contacto para un servicio de control de plagas en La
-Plata. Una sola página: servicios, galería, testimonios y un formulario que
+Plata. Una sola página: servicios, forma de trabajo y un formulario que
 manda la consulta por correo.
 
 En producción: <https://viccurzio.github.io/plagas-out/>
@@ -109,7 +109,13 @@ npm run release -- patch --tag   # sube package.json, fecha el CHANGELOG y crea 
 
 ## Pendiente
 
-- Reemplazar las imágenes de muestra: los bloques con `ImagePlaceholder` sin
-  `src` son los que faltan.
+- Fotos del hero y de "Quiénes somos": los bloques con `ImagePlaceholder` sin
+  `src`. En desarrollo muestran una etiqueta; publicados, un fondo liso.
+- Galería y testimonios están fuera de `Home.tsx` hasta tener fotos y reseñas
+  reales. Al volver a sumarlos, reponer el link en `Header.tsx` y `Footer.tsx`.
+- La casilla por defecto (`info@plagasout.com.ar`) usa un dominio que no resuelve:
+  hay que cargar una real en `VITE_CONTACT_EMAIL`.
+- La plantilla de EmailJS tiene que incluir `{{telefono}}`, además de `{{nombre}}`,
+  `{{zona}}`, `{{tipo}}` y `{{mensaje}}`.
 - El número de WhatsApp es de ejemplo (`+54 221 000-0000`). Está en un solo
   lugar: `src/domain/contact/contactInfo.ts`.

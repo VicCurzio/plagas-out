@@ -8,6 +8,20 @@ Se cierra una versión con `npm run release`.
 
 ## [Sin publicar]
 
+### Agregado
+
+- El formulario pide un teléfono, obligatorio: antes la consulta podía llegar sin forma de responderla.
+- WhatsApp, correo e Instagram se abren con un toque desde la sección de contacto, y hay acceso directo a WhatsApp en la portada y en "Cómo trabajamos".
+
+### Cambiado
+
+- Si el envío depende del correo del visitante, el aviso lo dice con claridad, queda en pantalla y ofrece mandar la misma consulta por WhatsApp.
+- La galería y los testimonios no se muestran hasta tener fotos y reseñas reales, y los espacios sin foto ya no publican su etiqueta interna.
+- Los servicios y los pasos son títulos de verdad para los lectores de pantalla, y los campos del formulario ya no provocan zoom en iPhone.
+
+### Seguridad
+
+- Actualizadas las herramientas de desarrollo con vulnerabilidades conocidas.
 
 ## [0.2.0] - 2026-10-03
 

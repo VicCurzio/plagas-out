@@ -1,3 +1,4 @@
+import { whatsappUrl } from '../../domain/contact/contactInfo';
 import ImagePlaceholder from '../../shared/ui/ImagePlaceholder';
 
 export default function Hero() {
@@ -22,6 +23,9 @@ export default function Hero() {
           <div className="hero-actions">
             <a href="#contacto" className="btn btn-primary hero-btn">
               Solicitar Presupuesto
+            </a>
+            <a href={whatsappUrl()} target="_blank" rel="noopener" className="btn btn-outline hero-btn-outline">
+              Escribir por WhatsApp
             </a>
             <a href="#servicios" className="btn btn-outline hero-btn-outline">
               Ver Servicios

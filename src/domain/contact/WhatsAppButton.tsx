@@ -1,11 +1,9 @@
 import { whatsappUrl } from './contactInfo';
 
-const MENSAJE = 'Hola, quiero consultar por un servicio de fumigación';
-
 export default function WhatsAppButton() {
   return (
     <a
-      href={whatsappUrl(MENSAJE)}
+      href={whatsappUrl()}
       target="_blank"
       rel="noopener"
       aria-label="Escribir por WhatsApp"

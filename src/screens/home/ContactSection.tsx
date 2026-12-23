@@ -1,41 +1,38 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   SERVICE_OPTIONS,
   sendContactRequest,
+  textoConsulta,
   type ContactChannel,
 } from '../../domain/contact/contactRequest';
-import { contactInfo } from '../../domain/contact/contactInfo';
+import { contactInfo, whatsappUrl } from '../../domain/contact/contactInfo';
 
 export default function ContactSection() {
   const [nombre, setNombre] = useState('');
+  const [telefono, setTelefono] = useState('');
   const [zona, setZona] = useState('');
   const [tipo, setTipo] = useState<string>(SERVICE_OPTIONS[0]);
   const [mensaje, setMensaje] = useState('');
   const [sentVia, setSentVia] = useState<ContactChannel | null>(null);
   const [loading, setLoading] = useState(false);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  function avisarPor(canal: ContactChannel) {
-    setSentVia(canal);
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-    resetTimer.current = setTimeout(() => setSentVia(null), 6000);
-  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
+    setSentVia(null);
 
-    const canal = await sendContactRequest({ nombre, zona, tipo, mensaje });
+    const canal = await sendContactRequest({ nombre, telefono, zona, tipo, mensaje });
 
     if (canal === 'emailjs') {
       setNombre('');
+      setTelefono('');
       setZona('');
       setTipo(SERVICE_OPTIONS[0]);
       setMensaje('');
     }
 
-    avisarPor(canal);
+    setSentVia(canal);
     setLoading(false);
   }
 
@@ -60,7 +57,9 @@ export default function ContactSection() {
               </div>
               <div>
                 <div className="contact-method-label">WHATSAPP</div>
-                <div className="contact-method-value">{contactInfo.whatsappVisible}</div>
+                <a href={whatsappUrl()} target="_blank" rel="noopener" className="contact-method-value">
+                  {contactInfo.whatsappVisible}
+                </a>
               </div>
             </div>
             <div className="contact-method">
@@ -72,7 +71,9 @@ export default function ContactSection() {
               </div>
               <div>
                 <div className="contact-method-label">EMAIL TÉCNICO</div>
-                <div className="contact-method-value">{contactInfo.email}</div>
+                <a href={`mailto:${contactInfo.email}`} className="contact-method-value">
+                  {contactInfo.email}
+                </a>
               </div>
             </div>
             <div className="contact-method">
@@ -85,7 +86,9 @@ export default function ContactSection() {
               </div>
               <div>
                 <div className="contact-method-label">INSTAGRAM</div>
-                <div className="contact-method-value">{contactInfo.instagram}</div>
+                <a href={contactInfo.instagramUrl} target="_blank" rel="noopener" className="contact-method-value">
+                  {contactInfo.instagram}
+                </a>
               </div>
             </div>
           </div>
@@ -116,6 +119,23 @@ export default function ContactSection() {
               </div>
             </div>
             <div className="contact-field">
+              <label htmlFor="contacto-telefono" className="contact-label">
+                TELÉFONO / WHATSAPP
+              </label>
+              <input
+                id="contacto-telefono"
+                type="tel"
+                autoComplete="tel"
+                required
+                pattern="([^0-9]*[0-9]){8,}[^0-9]*"
+                title="Ingresá un teléfono con código de área"
+                value={telefono}
+                onChange={(e) => setTelefono(e.target.value)}
+                placeholder="Ej: 221 555-1234"
+                className="contact-input"
+              />
+            </div>
+            <div className="contact-field">
               <label className="contact-label">TIPO DE PLAGA / SERVICIO</label>
               <select value={tipo} onChange={(e) => setTipo(e.target.value)} className="contact-input">
                 {SERVICE_OPTIONS.map((opt) => (
@@ -143,7 +163,16 @@ export default function ContactSection() {
             )}
             {sentVia === 'mailto' && (
               <div className="contact-sent">
-                Se abrió tu correo con la solicitud precargada. Si no se abrió, escribinos por WhatsApp.
+                Tu solicitud todavía no salió: intentamos abrir tu correo para que la envíes desde ahí. Si no se abrió,{' '}
+                <a
+                  href={whatsappUrl(textoConsulta({ nombre, telefono, zona, tipo, mensaje }))}
+                  target="_blank"
+                  rel="noopener"
+                  className="contact-sent-link"
+                >
+                  mandala por WhatsApp
+                </a>
+                .
               </div>
             )}
           </form>

@@ -34,9 +34,6 @@ export default function Footer() {
               <a href="#nosotros" className="footer-link">
                 Nosotros
               </a>
-              <a href="#testimonios" className="footer-link">
-                Testimonios
-              </a>
             </div>
           </div>
           <div>
