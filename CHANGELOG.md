@@ -12,6 +12,7 @@ Se cierra una versión con `npm run release`.
 
 - El formulario pide un teléfono, obligatorio: antes la consulta podía llegar sin forma de responderla.
 - WhatsApp, correo e Instagram se abren con un toque desde la sección de contacto, y hay acceso directo a WhatsApp en la portada y en "Cómo trabajamos".
+- Los datos para buscadores declaran la atención todos los días, las 24 horas.
 - Menú de navegación en celular y enlace para saltar al contenido con el teclado.
 
 ### Cambiado
